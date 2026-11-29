@@ -1,0 +1,186 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مراجعة أولى ثانوي</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"><style>
+  :root{
+    --ink:#121317; --ink-2:#3a3d46; --muted:#6c7080; --line:#e6e7ee; --surface:#f7f7fb;
+    --accent:#5a46f0; --accent-2:#7b6cf6; --accent-soft:#efedff;
+    --green:#14a37f; --green-soft:#e6f7f1; --yellow:#ffd23f; --yellow-soft:#fff7d6;
+    --coral:#ef4f63; --coral-soft:#fff0f2; --blue:#3b82f6; --blue-soft:#e9f1ff;
+  }
+  @page{ size:A4; margin:15mm 14mm 17mm 14mm; }
+  *{ box-sizing:border-box; }
+  body{ font-family:'Cairo',sans-serif; color:var(--ink-2); font-size:12pt; line-height:1.85; margin:0; background:#fff; }
+  .n{ direction:ltr; unicode-bidi:isolate; display:inline-block; }
+  .en{ direction:ltr; unicode-bidi:isolate; color:var(--muted); font-size:.85em; font-weight:500; }
+  sub{ font-size:.65em; }
+  h1,h2,h3,h4{ margin:0; line-height:1.35; color:var(--ink); }
+  b,strong{ color:var(--ink); }
+  p{ margin:4px 0; }
+  ul,ol{ margin:4px 0; padding-right:22px; }
+  li{ margin:3px 0; }
+  .page-break{ break-before:page; }
+  .avoid{ break-inside:avoid; }
+  .ico{ width:15px; height:15px; vertical-align:-3px; }
+
+  /* ---------- Cover (lesson-intro style) ---------- */
+  .cover{ height:262mm; display:flex; flex-direction:column; }
+  .cover .topbar{ display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-weight:700; font-size:10.5pt; }
+  .cover .brand{ display:flex; align-items:center; gap:8px; color:var(--ink); }
+  .cover .brand i{ width:26px; height:26px; border-radius:8px; background:var(--accent); display:inline-block; }
+  .cover .bar{ height:6px; border-radius:99px; background:var(--line); margin:14px 0 0; overflow:hidden; }
+  .cover .bar span{ display:block; height:100%; width:12%; background:var(--accent); border-radius:99px; }
+  .cover-main{ flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .eyebrow{ font-size:10.5pt; font-weight:800; color:var(--muted); letter-spacing:.3px; }
+  .cover h1{ font-size:52pt; font-weight:800; line-height:1.15; margin:8px 0 10px; }
+  .cover h1 em{ font-style:normal; background:linear-gradient(transparent 62%, var(--yellow) 62%); }
+  .cover .sub{ font-size:15pt; color:var(--muted); max-width:150mm; }
+  .cover .meta{ margin-top:14px; }
+  .cover .cta{ margin-top:22px; display:flex; align-items:center; justify-content:space-between; background:var(--accent); color:#fff;
+               border-radius:14px; padding:12px 20px; font-weight:800; font-size:14pt; max-width:120mm; }
+  .cover .cta small{ font-weight:600; opacity:.85; font-size:10.5pt; }
+  .sticker{ position:absolute; left:0; top:-6px; font-size:40pt; font-weight:800; color:var(--accent); direction:ltr;
+            -webkit-text-stroke:2px var(--ink); paint-order:stroke fill; transform:rotate(-6deg); }
+  .bits{ display:flex; gap:6px; direction:ltr; margin-top:26px; }
+  .bits span{ width:34px; height:44px; border:2px solid var(--ink); border-radius:8px; display:grid; place-items:center; font-weight:800; font-size:15pt; color:var(--ink); }
+  .bits .one{ background:#c9c1ff; } .bits .zero{ background:#bcd6ff; } .bits .y{ background:#ffd7a8; }
+  .cover .name{ border-top:1px solid var(--line); padding-top:14px; display:flex; gap:24px; color:var(--muted); font-weight:700; }
+  .cover .name span{ flex:1; border-bottom:1.5px solid var(--line); padding-bottom:4px; }
+
+  /* ---------- Meta row ---------- */
+  .meta{ display:flex; flex-wrap:wrap; gap:18px; color:var(--muted); font-size:10.5pt; font-weight:700; }
+  .meta span{ display:inline-flex; align-items:center; gap:6px; }
+
+  /* ---------- Curriculum (TOC) ---------- */
+  .curr{ border:1px solid var(--line); border-radius:16px; overflow:hidden; margin-top:6px; }
+  .curr .grp{ display:flex; justify-content:space-between; background:var(--surface); padding:10px 18px; font-weight:800; color:var(--ink); border-top:1px solid var(--line); }
+  .curr .grp:first-child{ border-top:0; }
+  .curr .grp small{ color:var(--muted); font-weight:700; }
+  .curr .row{ display:flex; align-items:center; gap:14px; padding:8px 18px; border-top:1px solid var(--line); }
+  .curr .row .no{ width:44px; color:var(--muted); font-weight:700; direction:ltr; text-align:right; }
+  .curr .row .t{ flex:1; color:var(--ink); font-weight:600; }
+  .curr .row .c{ color:var(--muted); font-size:10.5pt; font-weight:700; }
+
+  /* ---------- Lesson header ---------- */
+  .lesson-head{ position:relative; padding-bottom:16px; margin-bottom:18px; border-bottom:1px solid var(--line); }
+  .lesson-head .bar{ height:6px; border-radius:99px; background:var(--line); margin:8px 0 16px; overflow:hidden; width:62%; }
+  .lesson-head .bar span{ display:block; height:100%; background:var(--accent); border-radius:99px; }
+  .lesson-head h2{ font-size:28pt; font-weight:800; max-width:72%; }
+  .lesson-head .sub{ font-size:13pt; color:var(--muted); margin:2px 0 10px; max-width:76%; }
+  .lesson-head .sticker{ top:0; font-size:34pt; }
+  .lesson-head.green .bar span{ background:var(--green); }
+  .lesson-head.green .sticker{ color:var(--green); }
+
+  /* ---------- Section titles ---------- */
+  h3.sec{ font-size:15pt; font-weight:800; margin:20px 0 10px; display:flex; align-items:center; gap:10px; break-after:avoid; }
+  h3.sec::before{ content:""; width:6px; height:20px; border-radius:4px; background:var(--accent); }
+  h3.sec.q::before{ background:var(--coral); }
+  h4{ font-size:13pt; font-weight:800; margin:16px 0 6px; break-after:avoid; }
+
+  .term{ color:var(--ink); font-weight:800; background:linear-gradient(transparent 64%, var(--yellow) 64%); padding:0 1px; }
+
+  /* ---------- Cards ---------- */
+  .box{ border-radius:16px; padding:12px 16px; margin:12px 0; break-inside:avoid; border:1px solid var(--line); background:#fff; }
+  .box .lbl{ display:table; font-weight:800; font-size:10pt; padding:1px 10px; border-radius:8px; margin-bottom:6px; }
+  .def .lbl{ background:var(--accent-soft); color:var(--accent); }
+  .ex{ background:var(--surface); border-color:transparent; }
+  .ex .lbl{ background:#fff; color:var(--ink); border:1px solid var(--line); }
+  .tip{ background:var(--yellow-soft); border-color:transparent; }
+  .tip .lbl{ background:var(--yellow); color:var(--ink); }
+  .warn{ background:var(--coral-soft); border-color:transparent; }
+  .warn .lbl{ background:var(--coral); color:#fff; }
+
+  /* ---------- Tables ---------- */
+  table{ width:100%; border-collapse:separate; border-spacing:0; margin:10px 0; break-inside:avoid; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  th,td{ padding:5px 12px; text-align:center; border-top:1px solid var(--line); unicode-bidi:plaintext; }
+  tr:first-child th, tr:first-child td{ border-top:0; }
+  th{ background:var(--surface); color:var(--ink); font-weight:800; }
+  td + td, th + th, td + th, th + td{ border-right:1px solid var(--line); }
+  .tables-row{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .tables-row > .box, .tables-row > table{ flex:1 1 0; min-width:0; }
+  table.ascii td, table.ascii th{ padding:1px 8px; font-size:10.5pt; direction:ltr; }
+  table.ascii td.h{ background:var(--accent-soft); color:var(--accent); font-weight:800; }
+
+  .calc{ direction:ltr; font-family:'Courier New',monospace; font-size:12.5pt; line-height:1.55; display:inline-block; text-align:right;
+         background:#fff; border:2px solid var(--ink); border-radius:12px; box-shadow:3px 3px 0 var(--ink);
+         padding:8px 16px; margin:6px 8px 8px; white-space:pre; max-width:100%; color:var(--ink); }
+  .calc.mixed{ unicode-bidi:plaintext; text-align:right; font-family:'Cairo',sans-serif; font-size:12pt; }
+
+  /* ---------- Questions ---------- */
+  .qblock{ border:1px solid var(--line); border-radius:18px; padding:12px 16px 10px; margin:12px 0; }
+  .qhead{ display:flex; align-items:center; gap:10px; background:var(--accent-soft); border-radius:12px; padding:8px 12px; margin:0 0 8px; break-after:avoid; }
+  .qhead .chip{ border:1.5px solid var(--ink); border-radius:8px; padding:0 8px; font-weight:800; font-size:10pt; color:var(--ink); background:#fff; white-space:nowrap; }
+  .qhead .qt{ flex:1; font-weight:800; color:var(--ink); font-size:12.5pt; }
+  .qhead .cnt{ color:var(--muted); font-size:10pt; font-weight:700; white-space:nowrap; }
+  ol.qs > li{ margin:7px 0; break-inside:avoid; }
+  ol.qs > li::marker{ color:var(--accent); font-weight:800; }
+  .opts{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px 8px; margin-top:6px; }
+  .opts.two{ grid-template-columns:repeat(2,1fr); }
+  .opts > span{ display:block; border:1.5px solid var(--line); border-radius:12px; padding:3px 8px; background:#fff; color:var(--ink); font-weight:600; }
+  .opts > span::before{ content:attr(data-l); flex:none; width:22px; height:22px; border-radius:50%; background:var(--accent-soft); color:var(--accent);
+                      font-weight:800; font-size:9.5pt; display:inline-grid; place-items:center; line-height:1; vertical-align:middle; margin-left:8px; }
+  .blank{ display:inline-block; min-width:96px; border-bottom:1.5px solid #c9ccd6; }
+  .tf{ padding-left:56px; position:relative; }
+  .tf::after{ content:""; position:absolute; left:0; top:4px; width:42px; height:24px; border:1.5px solid #c9ccd6; border-radius:8px; }
+  .ansline{ border-bottom:1.5px solid var(--line); height:28px; }
+  .match{ width:100%; }
+  .match td{ text-align:right; height:30px; }
+
+  .pix{ display:inline-grid; grid-template-columns:repeat(5,18px); grid-auto-rows:18px; border:2px solid var(--ink); border-radius:6px; overflow:hidden; margin:4px 10px; vertical-align:middle; direction:ltr; }
+  .pix i{ border:1px solid #d4d6de; }
+  .pix i.b{ background:var(--ink); }
+
+  /* ---------- Answer key ---------- */
+  .key h3{ display:flex; align-items:center; gap:10px; font-size:13.5pt; font-weight:800; color:var(--green); background:var(--green-soft); padding:6px 14px; border-radius:12px; margin:16px 0 6px; break-after:avoid; }
+  .key h3::before{ content:"✓"; width:22px; height:22px; border-radius:50%; background:var(--green); color:#fff; display:grid; place-items:center; font-size:11pt; }
+  .key h4{ color:var(--ink); font-size:11.5pt; margin:10px 0 2px; }
+  .key ol{ columns:2; column-gap:26px; }
+  .key ol.one{ columns:1; }
+  .key li{ break-inside:avoid; }
+  .key li::marker{ color:var(--green); font-weight:800; }
+
+  @page{ size:A4; margin:11mm 12mm 13mm 12mm; }
+  body{ font-size:11pt; line-height:1.7; }
+  .cd{ direction:ltr; unicode-bidi:isolate; font-family:'Courier New',monospace; font-size:.92em; background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:0 5px; }
+  .doc-head{ border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:4px; }
+  .doc-head h1{ font-size:22pt; font-weight:800; margin:2px 0; }
+  .doc-head .sub{ color:var(--muted); font-size:10.5pt; }
+  .flow .lesson-head{ margin:18px 0 10px; padding-bottom:8px; break-after:avoid; }
+  .flow .lesson-head h2{ font-size:20pt; max-width:80%; }
+  .flow .lesson-head .sub{ font-size:11pt; margin:0 0 4px; }
+  .flow .lesson-head .sticker{ font-size:26pt; }
+  .flow .lesson-head .bar{ margin:4px 0 8px; }
+  h3.sec{ margin:12px 0 6px; font-size:14pt; }
+  h4{ margin:10px 0 4px; }
+  .box{ padding:8px 14px; margin:8px 0; break-inside:auto; }
+  .box ol, .box ul{ margin:2px 0; }
+  .box .lbl{ break-after:avoid; }
+  .qblock{ padding:8px 14px 6px; margin:8px 0; }
+  .qhead{ padding:5px 12px; margin-bottom:4px; }
+  ol.qs > li{ margin:4px 0; }
+  .opts{ gap:2px 10px; margin-top:3px; }
+  .opts.one{ grid-template-columns:1fr; }
+  .opts > span{ border:0; padding:1px 2px; background:none; font-weight:500; border-radius:0; }
+  .opts > span::before{ width:20px; height:20px; font-size:9pt; }
+  .ansline{ height:24px; }
+  table{ margin:6px 0; break-inside:auto; }
+  tr{ break-inside:avoid; }
+  td{ text-align:right; }
+  th{ text-align:right; }
+  .tables-row{ break-inside:avoid; }
+  .key{ font-size:10pt; line-height:1.5; }
+  .key h3{ margin:10px 0 4px; padding:4px 12px; }
+  .key h4{ margin:6px 0 2px; }
+  .key ol.cols{ columns:2; column-gap:22px; }
+  .key ol.one{ columns:1; }
+  .key li{ margin:1px 0; break-inside:avoid; }
+
+  table{ width:100%; } td, th{ text-align:right; }
+  .box ul{ margin:2px 0; padding-right:20px; }
+  .flow .lesson-head h2{ font-size:19pt; }
+  .exq{ border:2px solid var(--coral); border-radius:14px; padding:6px 14px 8px; margin:10px 0; background:var(--coral-soft); }
+  .exq-h{ display:inline-block; background:var(--coral); color:#fff; font-weight:800; border-radius:8px; padding:1px 12px; margin-bottom:2px; }
+  .exq h5{ margin:6px 0 2px; font-size:11pt; color:var(--ink); }
+  .exq .opts > span{ background:#fff; }
+  .exa{ margin:2px 0 4px; line-height:1.6; }
+  body{ line-height:1.62; }
+  .qblock, .exq{ margin:8px 0; }
+  .flow .lesson-head{ break-inside:avoid; break-after:avoid; }
+</style></head><body><section class="flow"><div class="doc-head"><div class="eyebrow">تكنولوجيا المعلومات والاتصالات · الصف الأول الثانوي</div><h1>ملزمة المراجعة: منهج الامتحان</h1><p class="sub">الدروس المقررة: <bdi dir="ltr">6-6</bdi> و<bdi dir="ltr">6-8</bdi> و<bdi dir="ltr">6-10</bdi> و<bdi dir="ltr">7-1</bdi> و<bdi dir="ltr">7-2</bdi>. ملخص مركّز لكل درس، وفي وسطه أسئلة الامتحانات على نفس الدرس، والإجابات في آخر الملزمة.</p></div></section><section class="flow"><div class="lesson-head"><div class="eyebrow">الدرس 1 من 5</div><div class="bar"><span style="width:20.0%"></span></div><span class="sticker">6-6</span><h2>العمليات الحسابية العددية [2]</h2><p class="sub">المكملات · الطرح باستخدام المكملات</p></div><div class="box tip"><span class="lbl">الفكرة في سطر</span>الكمبيوتر بيمثّل الأعداد السالبة بـ<b>المكملات</b>، وبيعمل <b>الطرح عن طريق الجمع مع المكمل</b>.</div><table><tr><th>المكمل</th><th>إزاي نجيبه؟</th><th>مثال</th></tr><tr><td>المكمل للتسعة</td><td>نطرح كل رقم من 9</td><td>635 ← 364</td></tr><tr><td>المكمل للعشرة</td><td>المكمل للتسعة + 1</td><td>635 ← 365</td></tr><tr><td>المكمل للآحاد</td><td>نقلب كل bit (0↔1)</td><td><bdi class="cd" dir="ltr">0101</bdi> ← <bdi class="cd" dir="ltr">1010</bdi></td></tr><tr><td>المكمل الثنائي (للاثنين)</td><td>المكمل للآحاد + 1</td><td><bdi class="cd" dir="ltr">0101</bdi> ← <bdi class="cd" dir="ltr">1011</bdi></td></tr></table><div class="box def"><span class="lbl">خطوات الطرح بالمكملات</span><ol><li>هات <b>مكمل</b> الرقم التاني (المطروح).</li><li><b>اجمعه</b> على الرقم الأول.</li><li><b>تجاهل</b> الرقم الرائد الزيادة على الشمال.</li></ol>مثال: <bdi class="cd" dir="ltr">1000 − 0111</bdi> ← المكمل الثنائي لـ <bdi class="cd" dir="ltr">0111</bdi> = <bdi class="cd" dir="ltr">1001</bdi> ← <bdi class="cd" dir="ltr">1000 + 1001 = 10001</bdi> ← <bdi class="cd" dir="ltr">0001</bdi> (8 − 7 = 1).</div><div class="exq"><div class="exq-h">من أسئلة الامتحانات</div><h5>اختر الإجابة الصحيحة</h5><ol class="qs"><li>المكمل للعشرة للعدد 47 هو:<div class="opts "><span data-l="أ">52</span><span data-l="ب">53</span><span data-l="ج">63</span><span data-l="د">43</span></div></li><li>المكمل للتسعة للعدد 382 هو:<div class="opts "><span data-l="أ">618</span><span data-l="ب">617</span><span data-l="ج">283</span><span data-l="د">718</span></div></li></ol><h5>ضع علامة (✓) أو (✗)</h5><ol class="qs"><li class="tf">المكمل للعشرة لعدد = المكمل للتسعة له + 1.</li><li class="tf">الكمبيوتر يُنفّذ عملية الطرح عن طريق الجمع مع المكملات.</li><li class="tf">المكمل للآحاد للعدد الثنائي <bdi class="cd" dir="ltr">1100</bdi> هو <bdi class="cd" dir="ltr">0011</bdi>.</li><li class="tf">المكمل الثنائي (للاثنين) = المكمل للآحاد − 1.</li><li class="tf">في الطرح باستخدام المكملات نتجاهل الرقم الرائد (الترحيل) بعد الجمع.</li></ol><h5>مسائل</h5><ol class="qs"><li>احسبي <bdi class="cd" dir="ltr">1110₂ − 1001₂</bdi> باستخدام المكمل الثنائي.<div class="ansline"></div><div class="ansline"></div></li><li>احسبي <bdi class="cd" dir="ltr">1011₂ − 0011₂</bdi> باستخدام المكمل الثنائي.<div class="ansline"></div><div class="ansline"></div></li><li>احسبي <bdi class="cd" dir="ltr">75 − 28</bdi> باستخدام المكمل للعشرة.<div class="ansline"></div><div class="ansline"></div></li></ol></div></section><section class="flow"><div class="lesson-head"><div class="eyebrow">الدرس 2 من 5</div><div class="bar"><span style="width:40.0%"></span></div><span class="sticker">6-8</span><h2>رقمنة الصور</h2><p class="sub">خطوات الرقمنة · حجم الصورة · النقطي والمتجهات · الألوان</p></div><div class="box tip"><span class="lbl">الفكرة في سطر</span>الصورة الرقمية مكوّنة من <b>بكسلات</b>، وبنرقمنها في 3 خطوات، وحجمها = <b>الرأسي × الأفقي × bits اللون</b>.</div><table><tr><th>خطوة الرقمنة</th><th>معناها</th></tr><tr><td>1. أخذ العينات</td><td>تقسيم الصورة لبكسلات واستخراج سطوع كل بكسل (الدقة بوحدة <bdi class="cd" dir="ltr">dpi</bdi>)</td></tr><tr><td>2. التحول الكمي</td><td>تحويل السطوع لقيمة رقمية من مستويات محددة (التدرج: <bdi class="cd" dir="ltr">8 bit</bdi> = 256 مستوى)</td></tr><tr><td>3. الترميز</td><td>كتابة القيم بأرقام ثنائية (0 و1)</td></tr></table><div class="box ex"><span class="lbl">قانون حجم الصورة</span>الحجم (bit) = البكسلات الرأسي × الأفقي × bits اللون ← ÷ 8 = Byte ← ÷ 1000 = KB.<br>كل ما الدقة والتدرج <b>زادوا</b>: الصورة أنعم والحجم <b>أكبر</b>. الألوان الكاملة <bdi class="cd" dir="ltr">24 bit</bdi> = <bdi class="cd" dir="ltr">2²⁴ = 16,777,216</bdi> لون.</div><table><tr><th></th><th>النقطي (<bdi class="cd" dir="ltr">Raster</bdi>)</th><th>المتجهات (<bdi class="cd" dir="ltr">Vector</bdi>)</th></tr><tr><td>الفكرة</td><td>شبكة نقاط (بكسلات)</td><td>إحداثيات وخطوط</td></tr><tr><td>عند التكبير</td><td>تعرجات (<bdi class="cd" dir="ltr">Jaggies</bdi>)</td><td>تفضل ناعمة</td></tr><tr><td>برنامج</td><td>Photoshop</td><td>Illustrator</td></tr><tr><td>مناسب لـ</td><td>الصور الفوتوغرافية</td><td>الشعارات</td></tr></table><table><tr><th></th><th>ألوان الضوء</th><th>ألوان الصبغة</th></tr><tr><td>الألوان</td><td>أحمر، أخضر، أزرق (<bdi class="cd" dir="ltr">RGB</bdi>)</td><td>سماوي، أرجواني، أصفر (<bdi class="cd" dir="ltr">CMY</bdi>)</td></tr><tr><td>المزج</td><td>جمعي ← يقرب من الأبيض</td><td>طرحي ← يقرب من الأسود</td></tr><tr><td>الاستخدام</td><td>الشاشات</td><td>الطابعات</td></tr></table><div class="exq"><div class="exq-h">من أسئلة الامتحانات</div><h5>اختر الإجابة الصحيحة</h5><ol class="qs"><li>صورة كل بكسل فيها ممثل بـ <bdi class="cd" dir="ltr">4 bit</bdi>، عدد مستويات التدرج فيها:<div class="opts "><span data-l="أ">4</span><span data-l="ب">8</span><span data-l="ج">16</span><span data-l="د">256</span></div></li><li>أصغر وحدة تتكون منها الصورة الرقمية هي:<div class="opts "><span data-l="أ">البكسل (<bdi class="cd" dir="ltr">Pixel</bdi>)</span><span data-l="ب">البت (<bdi class="cd" dir="ltr">bit</bdi>)</span><span data-l="ج"><bdi class="cd" dir="ltr">dpi</bdi></span><span data-l="د">التدرج</span></div></li><li>وحدة قياس دقة الصورة هي:<div class="opts "><span data-l="أ"><bdi class="cd" dir="ltr">fps</bdi></span><span data-l="ب"><bdi class="cd" dir="ltr">dpi</bdi></span><span data-l="ج"><bdi class="cd" dir="ltr">Hz</bdi></span><span data-l="د"><bdi class="cd" dir="ltr">bit</bdi></span></div></li></ol><h5>ضع علامة (✓) أو (✗)</h5><ol class="qs"><li class="tf">التنسيق النقطي (<bdi class="cd" dir="ltr">Raster</bdi>) هو الأنسب للشعارات والصور ذات الملامح الواضحة.</li><li class="tf">عدد التدرجات في الصورة يعتمد على عدد البتات المخصصة لكل بكسل.</li><li class="tf">الطابعات الملونة تستخدم مزج الألوان الطرحي.</li><li class="tf">الألوان الكاملة <bdi class="cd" dir="ltr">24 bit</bdi> يمكنها تمثيل <bdi class="cd" dir="ltr">16,777,216</bdi> لونًا.</li><li class="tf">كلما زادت الدقة والتدرج قلّ حجم بيانات الصورة.</li></ol><h5>أسئلة مقالية</h5><ol class="qs"><li>اذكري خطوات رقمنة الصورة الثلاث بالترتيب مع شرح موجز.<div class="ansline"></div><div class="ansline"></div></li><li>قارني بين التنسيق النقطي وتنسيق المتجهات (الفكرة، والتكبير، ومثال لبرنامج).<div class="ansline"></div><div class="ansline"></div></li><li>قارني بين ألوان الضوء وألوان الصبغة (الألوان، والمزج، والاستخدام).<div class="ansline"></div><div class="ansline"></div></li></ol><h5>مسائل</h5><ol class="qs"><li>حجم صورة ملونة بالكامل <bdi class="cd" dir="ltr">24 bit</bdi> دقتها <bdi class="cd" dir="ltr">600 × 400</bdi> بالكيلوبايت (<bdi class="cd" dir="ltr">1 KB = 1000 B</bdi>).<div class="ansline"></div><div class="ansline"></div></li><li>حجم صورة <bdi class="cd" dir="ltr">800 × 600</bdi>، كل بكسل <bdi class="cd" dir="ltr">8 bit</bdi>، بالكيلوبايت.<div class="ansline"></div><div class="ansline"></div></li><li>حجم صورة <bdi class="cd" dir="ltr">24 bit</bdi> دقتها <bdi class="cd" dir="ltr">1920 × 1080</bdi> بالميجابايت (<bdi class="cd" dir="ltr">1 MB = 1000 KB</bdi>).<div class="ansline"></div><div class="ansline"></div></li></ol></div></section><section class="flow"><div class="lesson-head"><div class="eyebrow">الدرس 3 من 5</div><div class="bar"><span style="width:60.0%"></span></div><span class="sticker">6-10</span><h2>تصميم البيانات</h2><p class="sub">طرق تصميم البيانات · UI وUX · LATCH</p></div><div class="box tip"><span class="lbl">الفكرة في سطر</span>تصميم البيانات = تنظيم البيانات وعرضها بطريقة توصّل الرسالة للجمهور صح.</div><table><tr><th>الطريقة</th><th>معناها</th><th>مثال</th></tr><tr><td>التجريد</td><td>توصيل المقصود ببساطة من كمية كبيرة من البيانات</td><td>رسوم توجيهية داخل المدرسة</td></tr><tr><td>الرسم التصويري (<bdi class="cd" dir="ltr">Pictogram</bdi>)</td><td>رمز يوصّل البيانات من غير كلام</td><td>علامة مخرج الطوارئ</td></tr><tr><td>الأيقونة (<bdi class="cd" dir="ltr">Icon</bdi>)</td><td>تمثل محتوى برنامج بصورة أو رسم</td><td>أيقونة البريد</td></tr><tr><td>التصوّر</td><td>تمثيل البيانات بصريًا</td><td>جداول ورسوم بيانية لاستبيان</td></tr><tr><td>الهيكلة</td><td>ترتيب البيانات حسب العلاقات والمستويات</td><td>قوائم هرمية في موقع</td></tr></table><table><tr><th>المصطلح</th><th>المعنى</th></tr><tr><td>واجهة المستخدم (<bdi class="cd" dir="ltr">UI</bdi>)</td><td>نظام ينقل البيانات بين الإنسان والأجهزة</td></tr><tr><td><bdi class="cd" dir="ltr">CUI</bdi> / <bdi class="cd" dir="ltr">GUI</bdi></td><td>أوامر بلوحة المفاتيح / رموز وأزرار وماوس</td></tr><tr><td>تجربة المستخدم (<bdi class="cd" dir="ltr">UX</bdi>)</td><td>الخبرة أو التأثير العاطفي من استخدام منتج</td></tr><tr><td>الإمكانية (<bdi class="cd" dir="ltr">Affordance</bdi>)</td><td>الأفعال الممكنة على شيء</td></tr><tr><td>الدال (<bdi class="cd" dir="ltr">Signifier</bdi>)</td><td>إشارات تشجع على فعل معين</td></tr><tr><td>قابلية الاستخدام</td><td>سهولة الاستخدام والفهم</td></tr><tr><td>إمكانية الوصول</td><td>سهولة وصول كل الناس للبيانات أيًّا كانت قدراتهم</td></tr><tr><td>التصميم الشامل</td><td>تصميم يستخدمه كل الناس بدون صعوبة</td></tr></table><div class="box ex"><span class="lbl">مبدأ LATCH</span><b>L</b> الموقع (خريطة المول) · <b>A</b> الأبجدية (القاموس) · <b>T</b> الوقت (جدول الحصص) · <b>C</b> الفئة (أقسام السوبر ماركت) · <b>H</b> الهرمية (ترتيب حسب الدرجة أو السعر)</div><div class="exq"><div class="exq-h">من أسئلة الامتحانات</div><h5>اختر الإجابة الصحيحة</h5><ol class="qs"><li>علامة مخرج الطوارئ في المحطات والمطارات مثال على:<div class="opts two"><span data-l="أ">الأيقونة</span><span data-l="ب">الهيكلة</span><span data-l="ج">الرسم التصويري (<bdi class="cd" dir="ltr">Pictogram</bdi>)</span><span data-l="د">التصوّر</span></div></li><li>نظام ينقل البيانات بين الإنسان والأجهزة مثل الإدخال بالصوت والشاشة اللمس يسمى:<div class="opts two"><span data-l="أ">تجربة المستخدم (<bdi class="cd" dir="ltr">UX</bdi>)</span><span data-l="ب">واجهة المستخدم (<bdi class="cd" dir="ltr">UI</bdi>)</span><span data-l="ج">التصميم الشامل</span><span data-l="د">الدلالة (<bdi class="cd" dir="ltr">Signifier</bdi>)</span></div></li></ol><h5>ضع علامة (✓) أو (✗)</h5><ol class="qs"><li class="tf">ترتيب الطلاب حسب درجاتهم يمثل تصنيف «الهرمية» في مبدأ <bdi class="cd" dir="ltr">LATCH</bdi>.</li><li class="tf">الأيقونة (<bdi class="cd" dir="ltr">Icon</bdi>) تمثل محتوى البرنامج بصور أو رسوم توضيحية.</li><li class="tf">واجهة سطر الأوامر (<bdi class="cd" dir="ltr">CUI</bdi>) تعتمد على الماوس والأيقونات.</li><li class="tf">التصميم الشامل تصميم يستطيع كل الناس استخدامه دون صعوبة.</li></ol><h5>أسئلة مقالية</h5><ol class="qs"><li>اذكري ثلاث طرق من طرق تصميم البيانات مع مثال لكل طريقة.<div class="ansline"></div><div class="ansline"></div></li><li>اذكري تصنيفات مبدأ <bdi class="cd" dir="ltr">LATCH</bdi> الخمسة مع مثال لثلاثة منها.<div class="ansline"></div><div class="ansline"></div></li><li>عرّفي: واجهة المستخدم (<bdi class="cd" dir="ltr">UI</bdi>)، والإمكانية (<bdi class="cd" dir="ltr">Affordance</bdi>)، وإمكانية الوصول.<div class="ansline"></div><div class="ansline"></div></li></ol></div></section><section class="flow"><div class="lesson-head"><div class="eyebrow">الدرس 4 من 5</div><div class="bar"><span style="width:80.0%"></span></div><span class="sticker">7-1</span><h2>بنية الكمبيوتر</h2><p class="sub">المكونات الخمسة · الواجهات</p></div><div class="box tip"><span class="lbl">الفكرة في سطر</span>الكمبيوتر = <b>5 مكونات</b> (تحكم، حساب ومنطق، تخزين، إدخال، إخراج)، ويتوصل بالأجهزة الطرفية عن طريق <b>الواجهات</b>.</div><table><tr><th>المكوّن</th><th>الوظيفة</th><th>مثال</th></tr><tr><td>وحدة التحكم</td><td>تنفّذ التعليمات وتُصدر الأوامر لكل وظيفة</td><td>CPU (CU)</td></tr><tr><td>وحدة الحساب والمنطق</td><td>تؤدي الحسابات</td><td>CPU (ALU)</td></tr><tr><td>الذاكرة الرئيسية</td><td>تخزين مؤقت للبرامج والبيانات</td><td>RAM</td></tr><tr><td>الذاكرة الثانوية</td><td>تخزين طويل المدى</td><td>قرص صلب، SSD، USB</td></tr><tr><td>جهاز الإدخال</td><td>يُدخل البيانات من الخارج</td><td>لوحة المفاتيح، الفأرة</td></tr><tr><td>جهاز الإخراج</td><td>يُخرج المعلومات</td><td>الشاشة، الطابعة</td></tr></table><div class="box def"><span class="lbl">مهم</span>وحدة التحكم + وحدة الحساب والمنطق = <b>المعالج (CPU)</b>.<br><b>الواجهات:</b> <bdi class="cd" dir="ltr">USB</bdi> الأكثر استخدامًا للأجهزة الطرفية (طابعات، لوحات مفاتيح) · <bdi class="cd" dir="ltr">HDMI</bdi> فيديو وصوت عبر كابل واحد (تلفزيون، معدات صوت) · <bdi class="cd" dir="ltr">Ethernet</bdi> شبكات محلية سلكية (راوتر).</div><div class="exq"><div class="exq-h">من أسئلة الامتحانات</div><h5>اختر الإجابة الصحيحة</h5><ol class="qs"><li>الجهاز الذي يخزّن البرامج والبيانات على المدى الطويل هو:<div class="opts "><span data-l="أ"><bdi class="cd" dir="ltr">RAM</bdi></span><span data-l="ب">القرص الصلب</span><span data-l="ج">وحدة التحكم</span><span data-l="د">الشاشة</span></div></li><li>الواجهة التي تنقل الفيديو والصوت والبيانات عبر كابل واحد هي:<div class="opts "><span data-l="أ"><bdi class="cd" dir="ltr">USB</bdi></span><span data-l="ب"><bdi class="cd" dir="ltr">HDMI</bdi></span><span data-l="ج"><bdi class="cd" dir="ltr">Ethernet</bdi></span><span data-l="د"><bdi class="cd" dir="ltr">SSD</bdi></span></div></li><li>وحدة التحكم ووحدة الحساب والمنطق معًا تُسمّيان:<div class="opts "><span data-l="أ">الذاكرة الرئيسية</span><span data-l="ب">المعالج (<bdi class="cd" dir="ltr">CPU</bdi>)</span><span data-l="ج">الواجهة</span><span data-l="د">جهاز الإدخال</span></div></li></ol><h5>ضع علامة (✓) أو (✗)</h5><ol class="qs"><li class="tf">جهاز الإخراج يُدخل البيانات من مصادر خارجية إلى الكمبيوتر.</li><li class="tf">ذاكرة <bdi class="cd" dir="ltr">RAM</bdi> مثال على ذاكرة التخزين الثانوية.</li><li class="tf"><bdi class="cd" dir="ltr">Ethernet</bdi> معيار اتصال يُستخدم في الشبكات المحلية السلكية.</li></ol><h5>أسئلة مقالية</h5><ol class="qs"><li>اذكري المكونات الخمسة الرئيسية للكمبيوتر مع وظيفة كل منها.<div class="ansline"></div><div class="ansline"></div></li><li>عرّفي الواجهة واذكري ثلاثة أنواع منها مع جهاز متوافق مع كل نوع.<div class="ansline"></div><div class="ansline"></div></li></ol></div></section><section class="flow"><div class="lesson-head"><div class="eyebrow">الدرس 5 من 5</div><div class="bar"><span style="width:100.0%"></span></div><span class="sticker">7-2</span><h2>برامج الكمبيوتر</h2><p class="sub">الأجهزة والبرمجيات · نظام التشغيل · برامج التشغيل</p></div><div class="box tip"><span class="lbl">الفكرة في سطر</span>الكمبيوتر = <b>أجهزة</b> + <b>برمجيات</b>، والبرمجيات = <b>برامج نظام</b> + <b>برامج تطبيقات</b> بتشتغل فوقها.</div><table><tr><th>النوع</th><th>التعريف</th><th>أمثلة</th></tr><tr><td>الأجهزة (<bdi class="cd" dir="ltr">Hardware</bdi>)</td><td>وحدة الكمبيوتر والأجهزة الطرفية</td><td>CPU، الذاكرة</td></tr><tr><td>برامج النظام</td><td>لازمة لتشغيل العتاد</td><td>نظام التشغيل، برامج التشغيل</td></tr><tr><td>نظام التشغيل (<bdi class="cd" dir="ltr">OS</bdi>)</td><td>مسؤول عن الوظائف الأساسية: إدارة المهام والذاكرة والملفات</td><td>Windows، macOS، Android</td></tr><tr><td>برامج التطبيقات</td><td>تشتغل فوق برنامج النظام لمهام محددة</td><td>معالجة النصوص، الجداول</td></tr><tr><td>برنامج تشغيل الجهاز (<bdi class="cd" dir="ltr">Driver</bdi>)</td><td>يتحكم في الاتصال بين الجهاز المتصل والبرمجيات</td><td>تعريف الطابعة</td></tr></table><div class="box warn"><span class="lbl">انتبهي</span>برنامج التطبيق <b>مايشتغلش</b> من غير برنامج النظام · الهواتف الذكية <b>فيها</b> نظام تشغيل (iOS وAndroid).</div><div class="exq"><div class="exq-h">من أسئلة الامتحانات</div><h5>اختر الإجابة الصحيحة</h5><ol class="qs"><li><bdi class="cd" dir="ltr">Windows</bdi> و<bdi class="cd" dir="ltr">macOS</bdi> و<bdi class="cd" dir="ltr">Android OS</bdi> أمثلة على:<div class="opts two"><span data-l="أ">برامج التطبيقات</span><span data-l="ب">نظام التشغيل</span><span data-l="ج">برامج تشغيل الأجهزة</span><span data-l="د">الأجهزة (<bdi class="cd" dir="ltr">Hardware</bdi>)</span></div></li><li>برنامج النظام المسؤول عن إدارة المهام والذاكرة والملفات هو:<div class="opts two"><span data-l="أ">نظام التشغيل (<bdi class="cd" dir="ltr">OS</bdi>)</span><span data-l="ب">برنامج التطبيق</span><span data-l="ج">برنامج تشغيل الجهاز</span><span data-l="د">برنامج معالجة النصوص</span></div></li></ol><h5>ضع علامة (✓) أو (✗)</h5><ol class="qs"><li class="tf">لا يمكن لبرنامج التطبيق أن يعمل بدون برنامج النظام.</li><li class="tf">برنامج تشغيل الجهاز يتحكم في الاتصال بين الجهاز المتصل والبرمجيات.</li><li class="tf">نظام التشغيل مسؤول عن إدارة المهام والذاكرة والملفات.</li><li class="tf">الهواتف الذكية لا تأتي مجهزة بنظام تشغيل.</li></ol><h5>أسئلة مقالية</h5><ol class="qs"><li>فرّقي بين برامج النظام وبرامج التطبيقات مع مثالين لكل منهما.<div class="ansline"></div><div class="ansline"></div></li></ol></div></section><section class="flow key"><div class="lesson-head green"><div class="eyebrow">صحّح لنفسك</div><div class="bar"><span style="width:100%"></span></div><span class="sticker">✓</span><h2>نموذج الإجابة</h2></div><h3>درس <bdi dir="ltr">6-6</bdi>: العمليات الحسابية العددية [2]</h3><div class="exa"><b>اختر:</b> (1) ب · (2) ب<br><b>صح وخطأ:</b> (1) ✓ · (2) ✓ · (3) ✓ · (4) ✗ المكمل للآحاد + 1. · (5) ✓<br><b>مسألة (1):</b> مكمل <bdi class="cd" dir="ltr">1001</bdi> = <bdi class="cd" dir="ltr">0111</bdi> ← <bdi class="cd" dir="ltr">1110 + 0111 = 10101</bdi> ← <bdi class="cd" dir="ltr">0101</bdi> (14 − 9 = 5).<br><b>مسألة (2):</b> مكمل <bdi class="cd" dir="ltr">0011</bdi> = <bdi class="cd" dir="ltr">1101</bdi> ← <bdi class="cd" dir="ltr">1011 + 1101 = 11000</bdi> ← <bdi class="cd" dir="ltr">1000</bdi> (11 − 3 = 8).<br><b>مسألة (3):</b> مكمل 28 للتسعة = 71، وللعشرة = 72 ← 75 + 72 = 147 ← 47.<br></div><h3>درس <bdi dir="ltr">6-8</bdi>: رقمنة الصور</h3><div class="exa"><b>اختر:</b> (1) ج · (2) أ · (3) ب<br><b>صح وخطأ:</b> (1) ✗ الأنسب لها تنسيق المتجهات. · (2) ✓ · (3) ✓ · (4) ✓ · (5) ✗ يزيد الحجم.<br><b>مقالي (1):</b> أخذ العينات ← التحول الكمي ← الترميز (كما في الجدول).<br><b>مقالي (2):</b> النقطي: نقاط، تعرجات، Photoshop. المتجهات: إحداثيات وخطوط، تبقى ناعمة، Illustrator.<br><b>مقالي (3):</b> الضوء: RGB، جمعي، الشاشات. الصبغة: CMY، طرحي، الطابعات.<br><b>مسألة (1):</b> <bdi class="cd" dir="ltr">600 × 400 × 24 ÷ 8 = 720,000 B = 720 KB</bdi><br><b>مسألة (2):</b> <bdi class="cd" dir="ltr">800 × 600 × 8 ÷ 8 = 480,000 B = 480 KB</bdi><br><b>مسألة (3):</b> <bdi class="cd" dir="ltr">1920 × 1080 × 24 ÷ 8 = 6,220,800 B ≈ 6.22 MB</bdi><br></div><h3>درس <bdi dir="ltr">6-10</bdi>: تصميم البيانات</h3><div class="exa"><b>اختر:</b> (1) ج · (2) ب<br><b>صح وخطأ:</b> (1) ✓ · (2) ✓ · (3) ✗ تعتمد على كتابة الأوامر بلوحة المفاتيح. · (4) ✓<br><b>مقالي (1):</b> أي ثلاث من جدول الطرق بأمثلتها.<br><b>مقالي (2):</b> الموقع، الأبجدية، الوقت، الفئة، الهرمية (بالأمثلة في المربع).<br><b>مقالي (3):</b> كما في جدول المصطلحات.<br></div><h3>درس <bdi dir="ltr">7-1</bdi>: بنية الكمبيوتر</h3><div class="exa"><b>اختر:</b> (1) ب · (2) ب · (3) ب<br><b>صح وخطأ:</b> (1) ✗ هذا جهاز الإدخال. · (2) ✗ RAM ذاكرة رئيسية. · (3) ✓<br><b>مقالي (1):</b> كما في جدول المكونات.<br><b>مقالي (2):</b> مكوّن يتوسط تبادل المعلومات لتوصيل الكمبيوتر بالأجهزة الطرفية: USB، HDMI، Ethernet (بالأمثلة).<br></div><h3>درس <bdi dir="ltr">7-2</bdi>: برامج الكمبيوتر</h3><div class="exa"><b>اختر:</b> (1) ب · (2) أ<br><b>صح وخطأ:</b> (1) ✓ · (2) ✓ · (3) ✓ · (4) ✗ iPhone بنظام iOS وغيرها بنظام Android.<br><b>مقالي (1):</b> النظام: لتشغيل العتاد (Windows، برامج التشغيل). التطبيقات: فوق النظام لمهام محددة (معالجة النصوص، الجداول).<br></div></section></body></html>
